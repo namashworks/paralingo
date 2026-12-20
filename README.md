@@ -92,6 +92,7 @@ examples/demo.py               simulates 3 calls and writes examples/profiles/de
 examples/claude_voice_agent.py Claude agent that reads and writes the profile through tools
 tests/                         29 tests (audio accuracy, fluency, concurrency, consent, tools, HTTP API, docs examples, regressions)
 validation/                    accuracy harness against Praat on real recordings, and RESULTS.md
+benchmarks/                    turn-taking benchmark on real conversations (AMI), with results
 ```
 
 ## Quick start
@@ -228,8 +229,14 @@ reference tool in speech science. Full results, method and limits: [validation/R
 Paralingo cut in mid-turn on 55 % of pauses at 431 ms average response, versus 84 % for a 500 ms silence
 timeout at 452 ms, and on under 10 % of pauses after "and…" versus over 50 %.
 
-Not yet validated: spontaneous conversation, noisy rooms, non-English speech, valence, fluency measures, and
-whether the indicators catch real speech or voice disorders. Reproduce with `validation/validate.py`.
+**Turn-taking on real conversations** ([benchmark](benchmarks/README.md)): on 5 hours of real meetings
+(AMI corpus, 567 pauses within a turn and 194 changes of speaker), Paralingo with a live transcript cut in on
+**25.6 %** of pauses and replied after a median **595 ms**, versus 31.6 % and 695 ms for a 700 ms silence
+timeout. Audio cues alone were no better than a timeout. Humans in the meetings replied after a median 550 ms.
+
+Not yet validated: emotion and voice measures in spontaneous conversation, noisy rooms, non-English speech,
+valence, fluency measures, and whether the indicators catch real speech or voice disorders.
+Reproduce with `validation/validate.py`.
 
 ## Design decisions
 

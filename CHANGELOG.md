@@ -6,6 +6,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+- **Turn-taking benchmark on real conversations** (`benchmarks/turntaking/`): scores any end-of-turn
+  detector on the AMI Meeting Corpus. Pauses are recovered from each speaker's headset audio, every stop is
+  labelled hold or shift, and systems are scored on cut-ins at holds and response delay at shifts, with
+  bootstrap confidence intervals, human and perfect-timeout reference rows. First results on 4 meetings
+  (5.05 h) in `benchmarks/results/`.
+
 ### Changed
 - `CITATION.cff` lists the v1.3.0 DOI (10.5281/zenodo.25448809).
 
