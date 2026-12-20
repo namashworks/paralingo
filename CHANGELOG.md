@@ -20,6 +20,9 @@ All notable changes to this project are documented here. The format follows
   /v1/speakers/{id}/passport` and `GET /v1/speakers/{id}/report`.
 - Documentation: [Speech Passport and Speech Report](docs/passport-and-report.md).
 
+### Changed
+- `CITATION.cff` lists the v1.2.0 DOI (10.5281/zenodo.25442647).
+
 ## [1.2.0] - 2026-12-20
 
 ### Added
