@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "paralingo"
-version = "1.2.0"
-description = "Speech intelligence for AI voice agents: real-time turn-taking and interruption detection, multilingual speech analysis with code-switching (English, Mandarin, Japanese, Korean), and per-speaker profiles of prosody, pauses, voice quality, fluency, emotion and accent."
+version = "1.3.0"
+description = "Speech intelligence for AI voice agents: real-time turn-taking and interruption detection, multilingual speech analysis with code-switching (English, Mandarin, Japanese, Korean), per-speaker profiles of prosody, pauses, voice quality, fluency, emotion and accent, and portable exports: a Speech Passport for other agents and a Speech Report for clinicians."
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
@@ -14,7 +14,8 @@ maintainers = [{ name = "Namash Aggarwal" }]
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.24"]
 keywords = ["voice agent", "turn-taking", "end of turn detection", "barge-in", "speech analysis", "prosody", "emotion recognition", "conversational ai", "mcp",
-            "llm tools", "speech pathology screening", "voice ai", "multilingual", "code-switching", "mandarin",
+            "llm tools", "speech pathology screening", "voice ai", "multilingual", "code-switching", "mandarin", "speech passport",
+            "data portability", "speech-language pathology",
             "japanese", "korean"]
 classifiers = [
     "Development Status :: 4 - Beta",

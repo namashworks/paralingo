@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-20
+
 ### Added
 - **Speech Passport** (`export_passport`, `import_passport`): a portable JSON summary of how a person speaks,
   for another voice agent to load: personal baseline, turn-taking timing, languages, style, skills, guidance
@@ -22,6 +24,7 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 - `CITATION.cff` lists the v1.2.0 DOI (10.5281/zenodo.25442647).
+- No change to the speech analysis itself: the 1.2.0 validation results still apply.
 
 ## [1.2.0] - 2026-12-20
 
