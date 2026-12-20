@@ -213,10 +213,10 @@ reference tool in speech science. Full results, method and limits: [validation/R
 
 | What | Result |
 |---|---|
-| Pitch vs Praat | correlation 0.994, 91.5 % of clips within 5 %, 4.79 % gross frame errors |
+| Pitch vs Praat | correlation 0.993, 91.5 % of clips within 5 %, 4.8 % gross frame errors |
 | HNR (voice clarity) vs Praat | mean difference +0.03 dB, 96.7 % of clips within 3 dB |
 | Jitter / shimmer vs Praat | 1.08× / 0.98× Praat's values (correlation 0.808 / 0.849) |
-| Arousal (calm vs energised) | AUC **0.896** with a personal baseline vs 0.734 without |
+| Arousal (calm vs energised) | AUC **0.896** with a personal baseline vs 0.732 without |
 | Voice-strain false alarms on healthy speakers | 8.0 % of single clips (old absolute cut-offs: 100 %) |
 | Simulated phone line (8 kHz µ-law) | pitch within 5 % of full quality on 67.9 % of clips |
 

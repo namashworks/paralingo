@@ -1,0 +1,278 @@
+{
+  "files": 1440,
+  "paralingo_version": "1.2.0",
+  "machine": "Windows AMD64, Python 3.11.9",
+  "runtime_ms_per_file": {
+    "median": 275.3,
+    "p95": 716.7
+  },
+  "pitch_frames": {
+    "gross_pitch_error_pct": 4.8,
+    "files_with_gpe_over_10pct": 12.9,
+    "fine_error_pct": 0.83,
+    "voicing_decision_error_pct": 5.08,
+    "voicing_recall_pct": 97.7
+  },
+  "vs_praat": {
+    "f0_median_hz": {
+      "n": 1440,
+      "mean_ours": 208.129,
+      "mean_praat": 210.103,
+      "bias": -1.975,
+      "mae": 4.436,
+      "pearson_r": 0.993,
+      "within_tol_pct": 91.5,
+      "tol": "5%"
+    },
+    "f0_std_semitones": {
+      "n": 1440,
+      "mean_ours": 3.541,
+      "mean_praat": 3.44,
+      "bias": 0.1,
+      "mae": 0.744,
+      "pearson_r": 0.675,
+      "within_tol_pct": 49.1,
+      "tol": 0.5
+    },
+    "jitter_local_pct": {
+      "n": 1440,
+      "mean_ours": 2.647,
+      "mean_praat": 2.456,
+      "bias": 0.191,
+      "mae": 0.369,
+      "pearson_r": 0.806,
+      "within_tol_pct": 55.6,
+      "tol": 0.3
+    },
+    "shimmer_local_pct": {
+      "n": 1440,
+      "mean_ours": 11.608,
+      "mean_praat": 11.817,
+      "bias": -0.209,
+      "mae": 0.973,
+      "pearson_r": 0.849,
+      "within_tol_pct": 78.3,
+      "tol": 1.5
+    },
+    "hnr_db": {
+      "n": 1440,
+      "mean_ours": 9.496,
+      "mean_praat": 9.47,
+      "bias": 0.026,
+      "mae": 1.033,
+      "pearson_r": 0.847,
+      "within_tol_pct": 96.7,
+      "tol": 3.0
+    },
+    "pause_count": {
+      "n": 1440,
+      "mean_ours": 0.123,
+      "mean_praat": 0.097,
+      "bias": 0.026,
+      "mae": 0.133,
+      "pearson_r": 0.362,
+      "within_tol_pct": 87.4,
+      "tol": 0
+    },
+    "pause_total_s": {
+      "n": 1440,
+      "mean_ours": 0.06,
+      "mean_praat": 0.04,
+      "bias": 0.02,
+      "mae": 0.061,
+      "pearson_r": 0.441,
+      "within_tol_pct": 86.5,
+      "tol": 0.15
+    }
+  },
+  "praat_cpps_db": {
+    "mean": 6.78
+  },
+  "audio_quality_labels": {
+    "fair": 7,
+    "good": 1433
+  },
+  "indicator_false_alarms": {
+    "ours": {
+      "n": 1440,
+      "old_absolute_strain_rule_fires_pct": 100.0,
+      "flat_prosody_rule_fires_pct": 0.1
+    },
+    "praat_values": {
+      "n": 1440,
+      "old_absolute_strain_rule_fires_pct": 100.0,
+      "flat_prosody_rule_fires_pct": 0.3
+    },
+    "baseline_relative_strain_rule": {
+      "clips": 1248,
+      "fires_pct": 8.1,
+      "by_emotion_pct": {
+        "angry": 9.4,
+        "calm": 2.1,
+        "disgust": 10.4,
+        "fearful": 5.7,
+        "happy": 3.1,
+        "sad": 6.8,
+        "surprised": 16.1
+      }
+    }
+  },
+  "phone_channel": {
+    "files": 480,
+    "f0_median_vs_clean": {
+      "n": 480,
+      "mean_ours": 209.063,
+      "mean_praat": 204.858,
+      "bias": 4.205,
+      "mae": 10.61,
+      "pearson_r": 0.956,
+      "within_tol_pct": 67.7,
+      "tol": "5%"
+    },
+    "jitter_vs_clean": {
+      "n": 480,
+      "mean_ours": 2.648,
+      "mean_praat": 2.648,
+      "bias": -0.0,
+      "mae": 0.467,
+      "pearson_r": 0.703,
+      "within_tol_pct": 46.2,
+      "tol": 0.3
+    },
+    "shimmer_vs_clean": {
+      "n": 480,
+      "mean_ours": 13.191,
+      "mean_praat": 11.619,
+      "bias": 1.571,
+      "mae": 1.637,
+      "pearson_r": 0.876,
+      "within_tol_pct": 55.0,
+      "tol": 1.5
+    },
+    "hnr_vs_clean": {
+      "n": 480,
+      "mean_ours": 8.786,
+      "mean_praat": 9.516,
+      "bias": -0.73,
+      "mae": 1.043,
+      "pearson_r": 0.869,
+      "within_tol_pct": 96.7,
+      "tol": 3.0
+    },
+    "pause_count_vs_clean": {
+      "n": 480,
+      "mean_ours": 0.129,
+      "mean_praat": 0.106,
+      "bias": 0.023,
+      "mae": 0.119,
+      "pearson_r": 0.506,
+      "within_tol_pct": 88.8,
+      "tol": 0
+    },
+    "praat_jitter_phone_vs_clean": {
+      "n": 480,
+      "mean_ours": 2.554,
+      "mean_praat": 2.454,
+      "bias": 0.1,
+      "mae": 0.436,
+      "pearson_r": 0.721,
+      "within_tol_pct": 50.4,
+      "tol": 0.3
+    },
+    "praat_hnr_phone_vs_clean": {
+      "n": 480,
+      "mean_ours": 10.362,
+      "mean_praat": 9.454,
+      "bias": 0.908,
+      "mae": 1.292,
+      "pearson_r": 0.875,
+      "within_tol_pct": 94.4,
+      "tol": 3.0
+    },
+    "quality_labels": {
+      "fair": 32,
+      "good": 448
+    },
+    "indicator_false_alarms": {
+      "n": 480,
+      "old_absolute_strain_rule_fires_pct": 100.0,
+      "flat_prosody_rule_fires_pct": 0.0
+    }
+  },
+  "emotion": {
+    "with_personal_baseline": {
+      "auc": 0.896,
+      "balanced_accuracy": 0.777,
+      "high_detected_pct": 95.1,
+      "low_correct_pct": 60.4,
+      "n_high": 768,
+      "n_low": 288
+    },
+    "without_baseline": {
+      "auc": 0.732,
+      "balanced_accuracy": 0.683,
+      "high_detected_pct": 73.0,
+      "low_correct_pct": 63.5,
+      "n_high": 768,
+      "n_low": 288
+    },
+    "auc_strong_intensity_only": 0.948,
+    "auc_by_sex": {
+      "female": 0.889,
+      "male": 0.909
+    },
+    "per_emotion_mean_arousal": {
+      "calm/strong": {
+        "n": 96,
+        "mean_arousal": -0.32
+      },
+      "sad/normal": {
+        "n": 96,
+        "mean_arousal": -0.017
+      },
+      "sad/strong": {
+        "n": 96,
+        "mean_arousal": 0.526
+      },
+      "happy/normal": {
+        "n": 96,
+        "mean_arousal": 0.692
+      },
+      "happy/strong": {
+        "n": 96,
+        "mean_arousal": 0.845
+      },
+      "surprised/normal": {
+        "n": 96,
+        "mean_arousal": 0.762
+      },
+      "surprised/strong": {
+        "n": 96,
+        "mean_arousal": 0.846
+      },
+      "fearful/normal": {
+        "n": 96,
+        "mean_arousal": 0.576
+      },
+      "fearful/strong": {
+        "n": 96,
+        "mean_arousal": 0.823
+      },
+      "angry/normal": {
+        "n": 96,
+        "mean_arousal": 0.647
+      },
+      "angry/strong": {
+        "n": 96,
+        "mean_arousal": 0.884
+      }
+    },
+    "label_counts": {
+      "subdued": 103,
+      "neutral": 110,
+      "energetic": 843
+    },
+    "n_scored": 1056
+  },
+  "wall_time_s": 803.6
+}

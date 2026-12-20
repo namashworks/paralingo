@@ -10,8 +10,8 @@ authors:
 repository-code: "https://github.com/namashworks/paralingo"
 url: "https://github.com/namashworks/paralingo"
 license: Apache-2.0
-version: 1.1.0
-date-released: "2026-11-24"
+version: 1.2.0
+date-released: "2026-12-20"
 doi: 10.5281/zenodo.24116090
 identifiers:
   - type: doi
@@ -38,9 +38,11 @@ keywords:
   - MCP
   - turn-taking
   - end-of-turn detection
+  - multilingual
+  - code-switching
 abstract: >-
-  Real-time turn-taking for voice agents (end-of-turn, barge-in and backchannel detection in
-  English, Mandarin, Japanese and Korean), and a per-speaker JSON file and Python toolkit that AI voice agents read and write to
+  Real-time turn-taking for voice agents (end-of-turn, barge-in and backchannel detection) and
+  multilingual speech analysis with code-switching (English, Mandarin, Japanese and Korean), and a per-speaker JSON file and Python toolkit that AI voice agents read and write to
   track how a person speaks: pitch, pauses, pace, voice quality, fluency, emotion,
   communication skills, accent and non-diagnostic speech indicators, with a personal
   baseline, longitudinal trends and concrete guidance for the agent.

@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-20
+
 ### Added
 - Multilingual transcript analysis: language packs for English, Mandarin, Japanese and Korean
   (`paralingo.lang`) with fillers, hedges, repetitions and stutters, sentiment with negation, questions, and
@@ -27,6 +29,9 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 - `CITATION.cff` lists the v1.1.0 DOI (10.5281/zenodo.24506911).
+- Validation re-run on 1.2.0 (`validation/RESULTS.md`, `validation/results/ravdess_v1.2.0.json`): arousal AUC
+  0.896 with a personal baseline (0.732 without), pitch correlation with Praat 0.993; the turn-taking benchmark
+  is unchanged.
 - `recommended_speaking_rate_wpm` is now only given for English speakers; use `recommended_tts_rate_pct` for
   other languages.
 - Emotion estimation uses `articulation_ratio` instead of `articulation_rate_sps` (identical for English;
