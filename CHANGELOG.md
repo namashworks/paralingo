@@ -6,6 +6,9 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+- `CITATION.cff` lists the v1.3.0 DOI (10.5281/zenodo.25448809).
+
 ## [1.3.0] - 2026-12-20
 
 ### Added
