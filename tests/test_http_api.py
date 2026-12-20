@@ -102,3 +102,28 @@ def test_rate_limit(tmp_path):
     c = TestClient(create_app(tmp_path / "p", tmp_path / "keys.json"))
     codes = [c.get("/v1/speakers", headers=H(k)).status_code for _ in range(3)]
     assert codes == [200, 200, 429]
+
+
+def test_passport_and_report_endpoints(env):
+    c, k, _, tmp = env
+    sid = c.post("/v1/speakers/ann/sessions", json={"channel": "phone"}, headers=H(k["full"])).json()["session_id"]
+    for i in range(3):
+        c.post("/v1/speakers/ann/utterances", data={"session_id": sid, "transcript": "Um, I think my bill is wrong."},
+               files={"audio": ("t.wav", _wav_bytes(tmp, 160 + i), "audio/wav")}, headers=H(k["full"]))
+    c.post(f"/v1/speakers/ann/sessions/{sid}/end", headers=H(k["full"]))
+
+    r = c.get("/v1/speakers/ann/passport?download=true", headers=H(k["ro"]))
+    assert r.status_code == 200 and "ann.passport.json" in r.headers["content-disposition"]
+    doc = r.json()
+    assert doc["format"] == "paralingo-passport" and "bill is wrong" not in r.text
+
+    assert c.post("/v1/speakers/ann-copy/passport", json=doc, headers=H(k["ro"])).status_code == 403
+    r = c.post("/v1/speakers/ann-copy/passport", json=doc, headers=H(k["full"]))
+    assert r.status_code == 200 and r.json()["speaker_id"] == "ann-copy"
+    doc["guidance"]["end_of_turn_silence_ms"] = 1
+    assert c.post("/v1/speakers/ann-copy/passport", json=doc, headers=H(k["full"])).status_code == 422
+
+    r = c.get("/v1/speakers/ann/report", headers=H(k["ro"]))
+    assert r.status_code == 200 and r.headers["content-type"].startswith("text/html")
+    assert "Speech Report" in r.text and "Not a diagnosis" in r.text
+    assert c.get("/v1/speakers/ann/report", headers=H(k["other"])).status_code == 404   # other tenant

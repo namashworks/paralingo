@@ -64,6 +64,9 @@ Revocation takes effect immediately, without a restart.
 | `POST /v1/speakers/{id}/sessions` | `profiles:write` | Start a session; body `{"channel", "context"}` (optional) |
 | `POST /v1/speakers/{id}/sessions/{sid}/end` | `profiles:write` | Close a session and update the baseline |
 | `POST /v1/speakers/{id}/utterances` | `audio:analyze` | Analyse one turn (multipart form, below) |
+| `GET /v1/speakers/{id}/passport?download=true` | `profiles:read` | [Speech Passport](passport-and-report.md) for another voice agent |
+| `POST /v1/speakers/{id}/passport` | `profiles:write` | Import a Speech Passport (JSON body) |
+| `GET /v1/speakers/{id}/report?download=true` | `profiles:read` | [Speech Report](passport-and-report.md) (HTML) for clinicians |
 | `DELETE /v1/speakers/{id}` | `admin` | Erase a speaker's data |
 
 ## A call, end to end
@@ -175,6 +178,7 @@ See the [Azure guide](azure.md#browser-or-javascript-apps) for a browser example
 | 409 | Conflicting concurrent edit |
 | 413 | Audio larger than 25 MB |
 | 415 | Audio isn't a WAV file |
+| 422 | A passport failed its checks (changed after export, bad signature, wrong format) |
 | 429 | Rate limit exceeded; wait for the `Retry-After` seconds |
 | 503 | The profile was locked by another writer for too long; retry |
 

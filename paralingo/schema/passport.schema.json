@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/namashworks/paralingo/main/paralingo/schema/passport.schema.json",
+  "title": "Paralingo Speech Passport",
+  "description": "A portable summary of how one person speaks, for voice agents to load at the start of a conversation. Contains no transcripts or audio. Created by Paralingo (https://github.com/namashworks/paralingo).",
+  "type": "object",
+  "required": ["format", "format_version", "generated_at", "generator", "source", "speaker", "guidance", "baseline", "integrity"],
+  "properties": {
+    "format": { "const": "paralingo-passport" },
+    "format_version": { "type": "string", "pattern": "^1\\.\\d+$" },
+    "schema": { "type": "string" },
+    "generated_at": { "type": "string" },
+    "generator": {
+      "type": "object",
+      "required": ["name", "version"],
+      "properties": {
+        "name": { "type": "string" },
+        "version": { "type": "string" },
+        "url": { "type": "string" },
+        "agent_id": { "type": ["string", "null"], "description": "The agent or service that exported it" }
+      }
+    },
+    "source": {
+      "type": "object",
+      "description": "What the passport was built from.",
+      "properties": {
+        "profile_id": { "type": "string" },
+        "profile_revision": { "type": "integer" },
+        "sessions": { "type": "integer" },
+        "utterances": { "type": "integer" },
+        "speech_seconds": { "type": "number" },
+        "first_session_at": { "type": ["string", "null"] },
+        "last_session_at": { "type": ["string", "null"] }
+      }
+    },
+    "speaker": {
+      "type": "object",
+      "required": ["speaker_id"],
+      "properties": {
+        "speaker_id": { "type": "string" },
+        "display_name": { "type": ["string", "null"] },
+        "languages": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "consent_at_export": {
+      "type": "object",
+      "description": "The consent the source held. Informational only: a receiving service must obtain its own consent."
+    },
+    "guidance": {
+      "type": "object",
+      "description": "What an agent should do: reply language, turn-taking wait, speaking rate and adaptations.",
+      "properties": {
+        "language": { "type": ["string", "null"] },
+        "end_of_turn_silence_ms": { "type": ["integer", "null"] },
+        "recommended_tts_rate_pct": { "type": ["integer", "null"] },
+        "recommended_speaking_rate_wpm": { "type": ["number", "null"] },
+        "adaptations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["instruction", "reason"],
+            "properties": {
+              "instruction": { "type": "string" },
+              "reason": { "type": "string" },
+              "priority": { "enum": ["low", "medium", "high"] }
+            }
+          }
+        }
+      }
+    },
+    "turn_taking": { "type": "object" },
+    "language_use": { "type": ["object", "null"] },
+    "speaking_style": { "type": "object" },
+    "communication_skills": { "type": "object" },
+    "emotional_trend": { "type": "object" },
+    "accent": { "type": "object" },
+    "baseline": {
+      "type": "object",
+      "required": ["status", "metrics"],
+      "properties": {
+        "status": { "enum": ["insufficient_data", "provisional", "established"] },
+        "sessions_used": { "type": "integer" },
+        "utterances_used": { "type": "integer" },
+        "metrics": {
+          "type": "object",
+          "description": "The person's usual values: metric -> {n, mean, std, min, max}. Metric names as in the Paralingo profile format.",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["n", "mean"],
+            "properties": {
+              "n": { "type": "integer", "minimum": 0 },
+              "mean": { "type": ["number", "null"] },
+              "std": { "type": ["number", "null"] },
+              "min": { "type": ["number", "null"] },
+              "max": { "type": ["number", "null"] }
+            }
+          }
+        }
+      }
+    },
+    "speech_indicators": {
+      "type": ["array", "null"],
+      "description": "Non-diagnostic screening signals. Present only if the speaker consented to health indicators.",
+      "items": {
+        "type": "object",
+        "required": ["indicator", "status"],
+        "properties": {
+          "indicator": { "type": "string" },
+          "status": { "enum": ["watch", "persistent", "resolved"] },
+          "occurrences": { "type": "integer" },
+          "evidence": { "type": "array", "items": { "type": "string" } },
+          "confounders": { "type": "array", "items": { "type": "string" } },
+          "disclaimer": { "type": "string" }
+        }
+      }
+    },
+    "prompt_context": { "type": ["string", "null"], "description": "Ready-made paragraph for an LLM system prompt" },
+    "integrity": {
+      "type": "object",
+      "required": ["algorithm", "digest"],
+      "description": "SHA-256 (hex) of the document without this block, canonicalised with the JSON Canonicalization Scheme (RFC 8785) and encoded as UTF-8. The optional signature is HMAC-SHA256 over the same bytes.",
+      "properties": {
+        "algorithm": { "const": "sha256" },
+        "digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "canonicalization": { "const": "RFC8785" },
+        "signature": {
+          "type": "object",
+          "required": ["algorithm", "value"],
+          "properties": {
+            "algorithm": { "const": "hmac-sha256" },
+            "value": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+          }
+        }
+      }
+    }
+  }
+}

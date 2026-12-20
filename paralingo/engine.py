@@ -6,6 +6,7 @@ speaker's ``.speech.json`` file via :class:`SpeechProfileStore`.
 """
 from __future__ import annotations
 
+import json
 import os
 from collections import Counter
 from pathlib import Path
@@ -401,6 +402,56 @@ class SpeechProfileEngine:
         if category:
             obs = [o for o in obs if o["category"] == category]
         return obs[-limit:]
+
+    # ================================================================== portable exports
+    def export_passport(self, speaker_id: str, path: str | os.PathLike | None = None, *,
+                        include_indicators: bool | None = None,
+                        sign_key: str | bytes | None = None) -> dict[str, Any]:
+        """Speech Passport: a portable, machine-readable summary another voice agent can import
+        (see ``paralingo.passport``). No transcripts or audio. Speech indicators are included only with the
+        speaker's ``health_indicators`` consent. Optionally HMAC-signed with ``sign_key``."""
+        from . import __version__
+        from .passport import build_passport
+        doc = build_passport(self.store.load(speaker_id), self.get_summary(speaker_id), agent_id=self.agent_id,
+                             generator_version=__version__, include_indicators=include_indicators,
+                             sign_key=sign_key)
+        with self.store.edit(speaker_id, agent_id=self.agent_id, action="export_passport",
+                             detail=doc["integrity"]["digest"][:16]):
+            pass
+        if path is not None:
+            Path(path).write_text(json.dumps(doc, indent=2, ensure_ascii=False), encoding="utf-8")
+        return doc
+
+    def import_passport(self, passport: dict[str, Any] | str | os.PathLike, speaker_id: str | None = None, *,
+                        key: str | bytes | None = None, require_signature: bool = False) -> dict[str, Any]:
+        """Seed a profile from a Speech Passport: personal baseline, turn-taking timing, languages, style,
+        skills and guidance. Fills gaps only, never overwrites what this profile already knows. The
+        passport's integrity is checked first (and its signature, if ``key`` is given). Consent is not
+        imported: record this speaker's consent for your service with ``set_consent``."""
+        from .passport import apply_passport, verify_passport
+        doc = passport if isinstance(passport, dict) else json.loads(Path(passport).read_text("utf-8"))
+        check = verify_passport(doc, key, require_signature=require_signature)
+        sid = speaker_id or doc["speaker"]["speaker_id"]
+        with self.store.edit(sid, agent_id=self.agent_id, action="import_passport",
+                             detail=doc["integrity"]["digest"][:16], create_if_missing=True) as p:
+            result = apply_passport(p, doc, imported_at=utcnow())
+        return {"speaker_id": sid, **check, **result}
+
+    def export_report(self, speaker_id: str, path: str | os.PathLike | None = None, *,
+                      last_sessions: int = 20) -> str:
+        """Speech Report: a self-contained HTML document for speech-language pathologists, doctors and other
+        experts (opens in any browser, prints to PDF). Non-diagnostic; screening signals appear only with
+        the speaker's ``health_indicators`` consent."""
+        from . import __version__
+        from .report import render_report
+        p = self.store.load(speaker_id)
+        html_doc = render_report(p, self.get_summary(speaker_id), generator_version=__version__,
+                                 agent_id=self.agent_id, last_sessions=last_sessions)
+        with self.store.edit(speaker_id, agent_id=self.agent_id, action="export_report"):
+            pass
+        if path is not None:
+            Path(path).write_text(html_doc, encoding="utf-8")
+        return html_doc
 
     # ================================================================== internals
     def _refresh_style_and_guidance(self, p: dict[str, Any], recent_utts: list[dict[str, Any]]) -> None:

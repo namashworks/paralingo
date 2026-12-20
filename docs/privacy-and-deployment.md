@@ -21,6 +21,15 @@ Emotion inference and speech-health signals may be regulated where you operate, 
 Act's limits on emotion recognition in workplaces and schools, or biometric-data laws such as GDPR and
 BIPA. Get explicit consent and check local law.
 
+## Exports: Speech Passport and Speech Report
+
+A person's data can leave the profile in two forms ([details](passport-and-report.md)): a Speech Passport
+for another voice agent and a Speech Report for clinicians. Neither contains transcripts or audio;
+screening signals are included only with `health_indicators` consent; every export and import is
+written to the audit log. Consent is never imported from a passport: each service records its own.
+Passports carry a SHA-256 checksum and can be signed (`PARALINGO_PASSPORT_KEY`). Treat both files as
+potentially health-related personal data.
+
 ## Deleting a person's data
 
 ```python

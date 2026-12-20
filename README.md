@@ -19,6 +19,9 @@ Paralingo helps any voice agent, on any ASR, TTS or framework:
   emotion and accent that agents read and write across calls ([validated against Praat](validation/RESULTS.md)).
 * **In their language**: English, Mandarin, Japanese and Korean, including speakers who switch language
   mid-sentence, with pace judged against each language's norms ([languages](docs/languages.md)).
+* **Portable**: a Speech Passport lets any other voice agent know the person from the first turn, and a
+  Speech Report gives speech-language pathologists and doctors a readable summary with trends and methods
+  ([passport and report](docs/passport-and-report.md)).
 
 ## 📖 Documentation
 
@@ -27,6 +30,7 @@ Paralingo helps any voice agent, on any ASR, TTS or framework:
 | [**Getting started**](docs/getting-started.md) | Install and analyse your first speaker in 2 minutes |
 | [**Integration guide**](docs/integration-guide.md) | Add Paralingo to your voice agent: call flow, phone audio, LLM tools, MCP |
 | [**Real-time turn-taking**](docs/realtime.md) | Live end-of-turn, barge-in and backchannel detection in EN/ZH/JA/KO, with latency measurement |
+| [**Passport and Report**](docs/passport-and-report.md) | Export a person's speech profile for another voice agent (JSON) or for a clinician (printable report) |
 | [**Languages**](docs/languages.md) | English, Mandarin, Japanese and Korean, including speakers who switch language mid-sentence |
 | [**Azure AI Speech**](docs/azure.md) | Drop-in integration for Azure Speech, Python or browser |
 | [**HTTP API**](docs/http-api.md) | Use it from any language over HTTPS and WebSocket, with API keys |

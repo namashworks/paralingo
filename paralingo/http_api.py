@@ -36,7 +36,7 @@ from .store import (ConcurrencyConflict, ConsentError, LockTimeout, ProfileError
 
 try:
     from fastapi import Depends, FastAPI, File, Form, HTTPException, Request, UploadFile, WebSocket
-    from fastapi.responses import JSONResponse
+    from fastapi.responses import HTMLResponse, JSONResponse
     from pydantic import BaseModel
 except ImportError as e:  # pragma: no cover
     raise ImportError('The HTTP API needs extra packages: pip install "paralingo[api]"') from e
@@ -48,7 +48,7 @@ TOOL_SCOPE = {s["name"]: ("profiles:read" if s["name"] in READ_TOOLS else
                           "audio:analyze" if s["name"] == "paralingo_analyze_utterance" else
                           "profiles:write") for s in TOOL_SPECS}
 STATUS_FOR = {"ProfileNotFound": 404, "ConsentError": 403, "ConcurrencyConflict": 409, "ProfileExists": 409,
-              "LockTimeout": 503}
+              "LockTimeout": 503, "PassportError": 422}
 ATTRIBUTION = f"paralingo/{__version__} (+{__url__})"
 
 
@@ -80,6 +80,11 @@ class _RateLimiter:
 
 def _error_status(exc: Exception) -> int:
     return STATUS_FOR.get(type(exc).__name__, 400)
+
+
+def _safe_name(speaker_id: str) -> str:
+    """A speaker id made safe for a download file name."""
+    return "".join(c if c.isalnum() or c in "._-" else "_" for c in speaker_id)[:80] or "speaker"
 
 
 def create_app(root: str | os.PathLike[str], keys_file: str | os.PathLike[str]) -> FastAPI:
@@ -182,6 +187,33 @@ def create_app(root: str | os.PathLike[str], keys_file: str | os.PathLike[str]) 
         need(key, "profiles:read")
         p = run(engine(key).get_profile, speaker_id)
         return {"guidance": p["agent_guidance"], "current_emotion": p["assessments"]["emotional_state"].get("current")}
+
+    @app.get("/v1/speakers/{speaker_id}/passport", tags=["portability"])
+    def get_passport(speaker_id: str, download: bool = False, key: ApiKey = Depends(auth)) -> JSONResponse:
+        """Speech Passport: portable summary for another voice agent (no transcripts or audio). Signed when the
+        server has PARALINGO_PASSPORT_KEY set."""
+        need(key, "profiles:read")
+        doc = run(engine(key).export_passport, speaker_id, sign_key=os.environ.get("PARALINGO_PASSPORT_KEY") or None)
+        headers = ({"Content-Disposition": f'attachment; filename="{_safe_name(speaker_id)}.passport.json"'}
+                   if download else None)
+        return JSONResponse(doc, headers=headers)
+
+    @app.post("/v1/speakers/{speaker_id}/passport", tags=["portability"])
+    def post_passport(speaker_id: str, passport: dict[str, Any], key: ApiKey = Depends(auth)) -> dict[str, Any]:
+        """Import a Speech Passport into this speaker's profile (fills gaps; consent is not imported)."""
+        need(key, "profiles:write")
+        return run(engine(key).import_passport, passport, speaker_id,
+                   key=os.environ.get("PARALINGO_PASSPORT_KEY") or None)
+
+    @app.get("/v1/speakers/{speaker_id}/report", tags=["portability"], response_class=HTMLResponse)
+    def get_report(speaker_id: str, download: bool = False, sessions: int = 20,
+                   key: ApiKey = Depends(auth)) -> HTMLResponse:
+        """Speech Report: self-contained HTML for clinicians and experts (prints to PDF)."""
+        need(key, "profiles:read")
+        doc = run(engine(key).export_report, speaker_id, last_sessions=max(1, min(200, sessions)))
+        headers = ({"Content-Disposition": f'attachment; filename="{_safe_name(speaker_id)}.speech-report.html"'}
+                   if download else None)
+        return HTMLResponse(doc, headers=headers)
 
     @app.post("/v1/speakers/{speaker_id}/sessions", tags=["sessions"], status_code=201)
     def start_session(speaker_id: str, body: SessionIn | None = None, key: ApiKey = Depends(auth)) -> dict[str, str]:

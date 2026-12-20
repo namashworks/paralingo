@@ -14,6 +14,7 @@ example how long to wait before replying.
 | [Real-time turn-taking](realtime.md) | Know when a person has finished speaking, detect interruptions and backchannels, measure latency, live |
 | [Languages and code-switching](languages.md) | English, Mandarin, Japanese and Korean, speakers who mix languages, and adding your language |
 | [Azure AI Speech](azure.md) | Use Paralingo with Azure Speech, in Python or in the browser |
+| [Speech Passport and Speech Report](passport-and-report.md) | Hand a person's speech profile to another voice agent, or give a clinician a readable report |
 | [HTTP API](http-api.md) | Use Paralingo from any language over HTTPS and WebSocket, with API keys |
 
 ## Reference

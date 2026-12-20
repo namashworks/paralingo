@@ -35,6 +35,8 @@ flowchart TB
 |---|---|
 | `audio.py` | Pitch (autocorrelation), HNR, jitter and shimmer (cycle-to-cycle cross-correlation), loudness, pauses, audio quality |
 | `language.py` | Fillers, repetitions, stuttering-like disfluencies, vocabulary, hedging, sentiment, language use and speech rates |
+| `passport.py` | Speech Passport: portable JSON export and import, RFC 8785 checksum, optional HMAC signature |
+| `report.py` | Speech Report: self-contained HTML for clinicians and experts |
 | `lang/` | Language packs (`en`, `zh`, `ja`, `ko`): word and syllable counting, word lists, typical rates, turn-taking cues; language detection and code-switching segmentation |
 | `reasoning.py` | Personal baseline (running mean and variance), emotion, skills, speaking style, indicators, guidance |
 | `realtime.py` | Streaming turn-taking: live VAD and pitch, end-of-turn probability (timing, prosody, words in EN/ZH/JA/KO), barge-in and backchannel detection, latency measurement |

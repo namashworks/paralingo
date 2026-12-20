@@ -6,6 +6,20 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+- **Speech Passport** (`export_passport`, `import_passport`): a portable JSON summary of how a person speaks,
+  for another voice agent to load: personal baseline, turn-taking timing, languages, style, skills, guidance
+  and a prompt paragraph. No transcripts or audio. Published schema (`paralingo/schema/passport.schema.json`),
+  SHA-256 checksum over RFC 8785 canonical JSON (verifiable in any language), optional HMAC-SHA256 signature.
+  Import fills gaps only, and never imports consent.
+- **Speech Report** (`export_report`): a self-contained, printable HTML report for speech-language
+  pathologists, doctors and other experts: plain-language summary, measures against the personal baseline
+  and cited reference values, trend charts, screening signals (with consent), session log, methods and
+  references. Non-diagnostic.
+- CLI commands `passport`, `import-passport` and `report`; HTTP endpoints `GET`/`POST
+  /v1/speakers/{id}/passport` and `GET /v1/speakers/{id}/report`.
+- Documentation: [Speech Passport and Speech Report](docs/passport-and-report.md).
+
 ## [1.2.0] - 2026-12-20
 
 ### Added

@@ -9,11 +9,17 @@
     python -m paralingo --root profiles summary caller-42
     python -m paralingo --root profiles tool paralingo_get_trend '{"speaker_id":"caller-42","metric":"hnr_db"}'
     python -m paralingo validate profiles/caller-42.speech.json
+    python -m paralingo --root profiles passport caller-42 -o caller-42.passport.json
+    python -m paralingo --root other-agent import-passport caller-42.passport.json
+    python -m paralingo --root profiles report caller-42 -o caller-42.speech-report.html
+
+Set PARALINGO_PASSPORT_KEY to sign passports (and to require valid signatures on import).
 """
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -44,7 +50,14 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("tool"); p.add_argument("name"); p.add_argument("json_input")
     p = sub.add_parser("tools"); p.add_argument("--format", default="anthropic", choices=["anthropic", "openai", "mcp"])
     p = sub.add_parser("validate"); p.add_argument("file")
+    p = sub.add_parser("passport", help="export a Speech Passport (for other voice agents)")
+    p.add_argument("speaker"); p.add_argument("-o", "--out")
+    p = sub.add_parser("import-passport", help="seed a profile from a Speech Passport")
+    p.add_argument("file"); p.add_argument("--speaker")
+    p = sub.add_parser("report", help="export a Speech Report (HTML, for clinicians and experts)")
+    p.add_argument("speaker"); p.add_argument("-o", "--out"); p.add_argument("--sessions", type=int, default=20)
     a = ap.parse_args(argv)
+    key = os.environ.get("PARALINGO_PASSPORT_KEY") or None
 
     eng = SpeechProfileEngine(a.root, agent_id=a.agent_id)
     out: object
@@ -69,6 +82,18 @@ def main(argv: list[str] | None = None) -> int:
         out = s
     elif a.cmd == "tool":
         print(SpeechProfileTools(a.root, agent_id=a.agent_id, audio_root=".").execute(a.name, a.json_input))
+        return 0
+    elif a.cmd == "passport":
+        doc = eng.export_passport(a.speaker, a.out or f"{a.speaker}.passport.json", sign_key=key)
+        print(f"wrote {a.out or a.speaker + '.passport.json'} (sha256 {doc['integrity']['digest'][:12]}..., "
+              f"{'signed' if key else 'unsigned'})")
+        return 0
+    elif a.cmd == "import-passport":
+        out = eng.import_passport(a.file, a.speaker, key=key)
+    elif a.cmd == "report":
+        path = a.out or f"{a.speaker}.speech-report.html"
+        eng.export_report(a.speaker, path, last_sessions=a.sessions)
+        print(f"wrote {path}")
         return 0
     elif a.cmd == "tools":
         out = SpeechProfileTools(a.root).definitions(a.format)
